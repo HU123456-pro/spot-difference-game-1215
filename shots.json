@@ -1,6 +1,1 @@
-[
-  { "name": "1-play.jpg", "query": "?shot=play" },
-  { "name": "2-bakery.jpg", "query": "?shot=bakery" },
-  { "name": "3-market.jpg", "query": "?shot=market" },
-  { "name": "4-win.jpg", "query": "?shot=win" }
-]
+[{"name":"1-play.jpg","query":"?scene=0&demo=1"},{"name":"2-bakery.jpg","query":"?scene=1&demo=1"},{"name":"3-market.jpg","query":"?scene=2&demo=1"},{"name":"4-harbor.jpg","query":"?scene=3&demo=1"}]
