@@ -1,11 +1,11 @@
 # The Twin Lanterns — Spot the Difference
 
-A complete, original spot-the-difference game that plays offline in a
-desktop browser from its own static files. Six hand-drawn picture-book
-scenes — Lantern Harbour, The Corner Bakery, Marigold Garden, Moonvale
-Station, The Old Library and the Lantern Night Market — each with a twin
-picture that lies in 8–10 places: missing props, new arrivals, repainted
-details and signs that changed their minds.
+An original spot-the-difference game that plays offline in a desktop
+browser from its own static files. Six hand-drawn picture-book scenes —
+Lantern Harbour, The Corner Bakery, Marigold Garden, Moonvale Station,
+The Old Library and the Lantern Night Market — each paired with a twin
+picture that lies in 8–10 places: missing props, new arrivals,
+repainted details and signs that changed their minds.
 
 ## How to play
 
@@ -27,7 +27,8 @@ http://localhost:8080), or hand the entry in with `node main.ts`
 and `screenshots/` to the output and writes `dossier.json` with the
 vendored make.fun library. Screenshot poses: `?shot=play|bakery|market|win`.
 
-MIT licensed. Built for the make.fun spot-the-difference bounty ($100).
+MIT licensed. Built for the make.fun spot-the-difference bounty ($100) —
+six levels, no dependencies, works fully offline.
 
 [![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/HU123456-pro/spot-difference-game-1215/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
