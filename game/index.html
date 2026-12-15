@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Lanterns — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #14213d; color: #f6ecd9;
+    background-image: radial-gradient(900px 500px at 50% -10%, #2b4470, #14213d 70%); min-height: 100vh; }
+  #app { max-width: 1260px; margin: 0 auto; padding: 10px 14px 14px; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 30px; letter-spacing: .5px; color: #ffd98a; text-shadow: 0 2px 0 #7a4b12; }
+  h1 small { display: block; font-size: 13px; color: #c9d6f2; letter-spacing: 2.5px; text-transform: uppercase; }
+  .hud { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { background: #1e3160; border: 2px solid #3c5a96; border-radius: 12px; padding: 6px 14px;
+    font-size: 17px; min-width: 104px; text-align: center; }
+  .pill b { color: #ffd98a; font-size: 20px; }
+  .pill.warn b { color: #ff8a7a; }
+  #bar { height: 10px; background: #0c1730; border-radius: 6px; margin: 10px 0 4px; overflow: hidden; border: 1px solid #3c5a96; }
+  #barFill { height: 100%; width: 100%; background: linear-gradient(90deg, #ffb84d, #ffd98a); transition: width .3s linear; }
+  #msg { min-height: 26px; text-align: center; font-size: 18px; font-style: italic; color: #ffe9bb; padding: 2px; }
+  #boards { display: flex; gap: 14px; justify-content: center; }
+  .board { position: relative; flex: 1 1 0; max-width: 606px; }
+  .board .tag { position: absolute; top: 8px; left: 10px; z-index: 3; background: rgba(20,33,61,.82);
+    padding: 2px 12px; border-radius: 999px; font-size: 14px; letter-spacing: 2px; color: #ffd98a; }
+  canvas { width: 100%; display: block; border: 4px solid #8a5a1d; border-radius: 14px; cursor: crosshair;
+    box-shadow: 0 10px 28px rgba(0,0,0,.5); background: #87b5d6; }
+  #controls { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 16px; background: #f2a541; color: #3a2205; border: 2px solid #8a5a1d;
+    border-radius: 12px; padding: 8px 18px; cursor: pointer; font-weight: bold; box-shadow: 0 3px 0 #8a5a1d; }
+  button:hover { background: #ffc06a; } button:active { transform: translateY(2px); box-shadow: none; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.ghost { background: #1e3160; color: #f6ecd9; border-color: #3c5a96; box-shadow: 0 3px 0 #0c1730; }
+  .levels { display: flex; gap: 6px; }
+  .levels button { padding: 8px 12px; }
+  .levels button.cur { background: #ffd98a; outline: 3px solid #fff3d6; }
+  #dots { text-align: center; font-size: 22px; letter-spacing: 6px; margin-top: 8px; color: #ffd98a; }
+  #dots .off { color: #40598c; }
+  footer { text-align: center; color: #93a8d4; font-size: 13.5px; margin-top: 8px; }
+  #overlay { position: fixed; inset: 0; background: rgba(10,18,38,.78); display: none;
+    align-items: center; justify-content: center; z-index: 10; }
+  #overlay.show { display: flex; }
+  .card { background: #f8efdb; color: #33240d; border-radius: 20px; padding: 30px 44px; text-align: center;
+    border: 5px solid #8a5a1d; max-width: 640px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .card h2 { font-size: 36px; color: #8a4b12; margin-bottom: 8px; }
+  .card p { font-size: 18px; line-height: 1.5; margin-bottom: 14px; }
+  .card .stars { font-size: 44px; color: #f2a541; letter-spacing: 8px; }
+  .card .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>The Twin Lanterns<small>Spot the Difference</small></h1>
+    <div class="hud">
+      <div class="pill" id="levelPill">Level <b>1 / 6</b></div>
+      <div class="pill" id="foundPill">Found <b>0 / 5</b></div>
+      <div class="pill" id="leftPill">Remaining <b>5</b></div>
+      <div class="pill" id="timePill">Time <b>2:00</b></div>
+      <div class="pill" id="scorePill">Score <b>0</b></div>
+    </div>
+  </header>
+  <div id="bar"><div id="barFill"></div></div>
+  <div id="msg">Two pictures, a handful of lies. Click a difference on either picture!</div>
+  <div id="boards">
+    <div class="board"><span class="tag">ORIGINAL</span><canvas id="left" width="560" height="420"></canvas></div>
+    <div class="board"><span class="tag">TWIN</span><canvas id="right" width="560" height="420"></canvas></div>
+  </div>
+  <div id="dots"></div>
+  <div id="controls">
+    <div class="levels" id="levels"></div>
+    <button id="hintBtn">💡 Hint (3)</button>
+    <button id="pauseBtn" class="ghost">Pause</button>
+    <button id="restartBtn" class="ghost">Restart level</button>
+    <button id="soundBtn" class="ghost">Sound: on</button>
+  </div>
+  <footer>Mouse: click a difference &nbsp;·&nbsp; Keyboard: arrows move the lantern reticle, Enter marks, H = hint, P = pause &nbsp;·&nbsp; Wrong clicks cost 5 seconds &nbsp;·&nbsp; Original art &amp; code, plays fully offline</footer>
+</div>
+<div id="overlay"><div class="card" id="card"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
